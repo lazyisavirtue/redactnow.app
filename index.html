@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RedactNow — Real redaction for PDFs and images</title>
+<meta name="description" content="Permanently destroy personal information in PDFs and images. On-device. Open source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f3efe8;
+  --fg:#2c2520;
+  --dim:#7d756c;
+  --accent:#b5332a;
+  --border:rgba(44,37,32,0.08);
+  --card:#fff;
+  --head:'Sora',system-ui,sans-serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 2.5rem;backdrop-filter:blur(20px);background:rgba(243,239,232,0.7);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--head);font-size:1rem;font-weight:600;letter-spacing:-0.03em}
+.logo span{color:var(--accent)}
+.nav-r{display:flex;gap:1.5rem;align-items:center}
+.nav-r a{font-size:0.8rem;color:var(--dim);transition:color 0.15s}
+.nav-r a:hover{color:var(--fg)}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 2rem 0;overflow:hidden}
+h1{font-family:var(--head);font-size:clamp(2.8rem,5.5vw,4.5rem);font-weight:600;line-height:1.08;letter-spacing:-0.04em;max-width:620px;margin-bottom:1.2rem}
+h1 em{font-style:normal;color:var(--accent);font-weight:400}
+.hero>p{color:var(--dim);font-size:0.92rem;max-width:400px;line-height:1.7;margin-bottom:2.5rem}
+
+.ctas{display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:3.5rem}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.3rem;border-radius:8px;font-size:0.82rem;font-weight:500;font-family:var(--sans);transition:all 0.15s;border:1px solid transparent}
+.btn svg{width:16px;height:16px;flex-shrink:0}
+.btn-gh{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn-gh:hover{background:#1a1512;transform:translateY(-1px)}
+.btn-as{background:transparent;color:var(--fg);border-color:rgba(44,37,32,0.18)}
+.btn-as:hover{border-color:rgba(44,37,32,0.35);transform:translateY(-1px)}
+
+.doc-wrap{position:relative;width:480px}
+.doc{background:var(--card);border-radius:8px 8px 0 0;padding:2.8rem 3.2rem 8rem;box-shadow:0 1px 3px rgba(44,37,32,0.04),0 16px 48px rgba(44,37,32,0.07);position:relative}
+.doc::before{content:'CONFIDENTIAL';position:absolute;top:1.1rem;right:1.6rem;font-family:var(--mono);font-size:0.48rem;letter-spacing:0.15em;color:var(--accent);opacity:0.25}
+.doc-header{width:30%;height:6px;background:rgba(44,37,32,0.1);border-radius:2px;margin-bottom:1.8rem}
+.doc-fade{position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(to bottom,transparent,var(--bg));z-index:2;pointer-events:none}
+.ln{height:11px;margin-bottom:11px;border-radius:2px;position:relative;overflow:hidden}
+.ln.t{background:rgba(44,37,32,0.05)}
+.ln.r{background:rgba(44,37,32,0.05)}
+.ln.r::after{content:'';position:absolute;top:0;left:0;height:100%;width:100%;background:var(--fg);border-radius:2px;transform:scaleX(0);transform-origin:left;opacity:0}
+.ln:nth-child(1){width:55%}
+.ln:nth-child(2){width:100%}
+.ln:nth-child(3){width:42%}
+.ln:nth-child(4){width:88%}
+.ln:nth-child(5){width:100%}
+.ln:nth-child(6){width:35%}
+.ln:nth-child(7){width:78%}
+.ln:nth-child(8){width:95%}
+.ln:nth-child(9){width:60%}
+.ln:nth-child(10){width:100%}
+.ln:nth-child(11){width:45%}
+.ln:nth-child(12){width:80%}
+.ln:nth-child(13){width:100%}
+.ln:nth-child(14){width:55%}
+.ln:nth-child(15){width:90%}
+.ln:nth-child(16){width:40%}
+.ln:nth-child(17){width:100%}
+.ln:nth-child(18){width:65%}
+.go .ln.r::after{animation:draw 0.45s cubic-bezier(0.25,1,0.5,1) forwards}
+.go .ln:nth-child(4).r::after{animation-delay:0.7s}
+.go .ln:nth-child(6).r::after{animation-delay:1.3s}
+.go .ln:nth-child(9).r::after{animation-delay:1.9s}
+.go .ln:nth-child(13).r::after{animation-delay:2.5s}
+.go .ln:nth-child(16).r::after{animation-delay:3.1s}
+@keyframes draw{0%{transform:scaleX(0);opacity:0.85}100%{transform:scaleX(1);opacity:1}}
+
+.features{max-width:720px;margin:0 auto;padding:3rem 2rem 5rem;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.feat{text-align:center;padding:1.4rem 0.6rem;cursor:pointer;border-top:1px solid var(--border);border-bottom:1px solid var(--border);transition:background 0.15s;position:relative}
+.feat+.feat{border-left:1px solid var(--border)}
+.feat:hover{background:rgba(44,37,32,0.02)}
+.feat.active{background:rgba(44,37,32,0.03)}
+.feat-icon{width:30px;height:30px;margin:0 auto 0.5rem;color:var(--dim);transition:color 0.15s}
+.feat.active .feat-icon{color:var(--accent)}
+.feat h3{font-family:var(--head);font-size:0.78rem;font-weight:500;letter-spacing:-0.01em;color:var(--dim);transition:color 0.15s}
+.feat.active h3{color:var(--fg)}
+.feat-detail{grid-column:1/-1;overflow:hidden;max-height:0;transition:max-height 0.35s ease,padding 0.35s ease}
+.feat-detail.show{max-height:200px;padding:1.5rem 1rem}
+.feat-detail p{color:var(--dim);font-size:0.85rem;line-height:1.7;max-width:520px;margin:0 auto;text-align:center}
+.feat-detail p+p{margin-top:0.4rem}
+
+footer{border-top:1px solid var(--border);padding:2rem 2rem;display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto}
+footer .f-logo{font-family:var(--head);font-size:0.85rem;font-weight:600;color:var(--dim);letter-spacing:-0.03em}
+footer .f-logo span{color:var(--accent)}
+footer .f-links{display:flex;gap:1.5rem}
+footer .f-links a{font-size:0.75rem;color:var(--dim);transition:color 0.15s}
+footer .f-links a:hover{color:var(--fg)}
+
+@media(max-width:560px){
+  nav{padding:0.8rem 1.2rem}
+  .doc-wrap{width:340px}
+  .doc{padding:2rem 2.2rem 6rem}
+  .ln{height:9px;margin-bottom:9px}
+  .features{grid-template-columns:repeat(3,1fr)}
+  footer{flex-direction:column;gap:0.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Redact<span>Now</span></div>
+  <div class="nav-r">
+    <a href="https://github.com/lazyisavirtue/RedactNow">GitHub</a>
+    <a href="/privacy">Privacy</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Real redaction, not <em>decoration</em></h1>
+  <p>Most tools draw a box over your text. The text is still there. RedactNow destroys it at the pixel level. Nothing leaves your device.</p>
+  <div class="ctas">
+    <a href="https://github.com/lazyisavirtue/RedactNow" class="btn btn-gh">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      View source
+    </a>
+    <a href="#" class="btn btn-as">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      App Store
+    </a>
+  </div>
+  <div class="doc-wrap">
+    <div class="doc" id="doc">
+      <div class="doc-header"></div>
+      <div class="ln t"></div>
+      <div class="ln r"></div>
+      <div class="ln t"></div>
+      <div class="ln r"></div>
+      <div class="ln t"></div>
+      <div class="ln r"></div>
+      <div class="ln t"></div>
+      <div class="ln t"></div>
+      <div class="ln r"></div>
+      <div class="ln t"></div>
+      <div class="ln t"></div>
+      <div class="ln t"></div>
+      <div class="ln r"></div>
+      <div class="ln t"></div>
+      <div class="ln t"></div>
+      <div class="ln r"></div>
+      <div class="ln t"></div>
+      <div class="ln t"></div>
+    </div>
+    <div class="doc-fade"></div>
+  </div>
+</section>
+
+<div class="features" id="features">
+  <div class="feat" onclick="show(0)">
+    <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    <h3>Pixel destruction</h3>
+  </div>
+  <div class="feat" onclick="show(1)">
+    <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <h3>Smart matching</h3>
+  </div>
+  <div class="feat" onclick="show(2)">
+    <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <h3>On-device only</h3>
+  </div>
+  <div class="feat" onclick="show(3)">
+    <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    <h3>Works everywhere</h3>
+  </div>
+  <div class="feat" onclick="show(4)">
+    <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    <h3>Open source</h3>
+  </div>
+  <div class="feat-detail" id="detail"></div>
+</div>
+
+<footer>
+  <div class="f-logo">Redact<span>Now</span></div>
+  <div class="f-links">
+    <a href="https://github.com/lazyisavirtue/RedactNow">GitHub</a>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+
+<script>
+var doc=document.getElementById('doc');
+var obs=new IntersectionObserver(function(e){
+  if(e[0].isIntersecting){doc.classList.add('go');obs.disconnect()}
+},{threshold:0.2});
+obs.observe(doc);
+
+var details=[
+  '<p>Each page is rasterized at 300 DPI. Redaction bars are painted directly onto the bitmap\u2014no intermediate unredacted image ever exists in memory. The output PDF is assembled from scratch with zero metadata.</p><p>Bar widths are quantized to a 50px grid to prevent inferring text length from dimensions.</p>',
+  '<p>Phone numbers detected across formatting variants\u2014parentheses, dashes, dots, spaces, raw digits. Street abbreviations expanded. Postal codes with or without spaces. CJK names tokenized via NLTokenizer.</p><p>Born-digital pages use PDFKit extraction. Scanned pages fall back to Vision OCR. Mixed documents handled page by page.</p>',
+  '<p>Zero network calls. No analytics, no crash reporting, no cloud processing, no accounts, no telemetry. Profile data stored in the Keychain and never transmitted.</p><p>App Store privacy label: Data Not Collected.</p>',
+  '<p>Share extension for redacting from any app. Siri Shortcuts integration. macOS menu bar with drag-and-drop. Open files from Files, Photos, Finder, or any share sheet.</p>',
+  '<p>The entire codebase is public. One shared Swift package for the redaction engine, four app targets, zero external dependencies. Apple-native frameworks only.</p>'
+];
+var active=-1;
+function show(i){
+  var feats=document.querySelectorAll('.feat');
+  var det=document.getElementById('detail');
+  if(active===i){feats[i].classList.remove('active');det.classList.remove('show');det.innerHTML='';active=-1;return}
+  feats.forEach(function(f){f.classList.remove('active')});
+  feats[i].classList.add('active');
+  det.innerHTML=details[i];
+  det.classList.add('show');
+  active=i;
+}
+</script>
+</body>
+</html>
