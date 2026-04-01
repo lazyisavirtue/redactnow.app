@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — RedactNow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f3efe8;
+  --fg:#2c2520;
+  --dim:#7d756c;
+  --accent:#b5332a;
+  --border:rgba(44,37,32,0.08);
+  --head:'Sora',system-ui,sans-serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--fg);text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(44,37,32,0.25)}
+a:hover{text-decoration-color:var(--fg)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 2.5rem;backdrop-filter:blur(20px);background:rgba(243,239,232,0.7);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--head);font-size:1rem;font-weight:600;letter-spacing:-0.03em;text-decoration:none}
+.logo span{color:var(--accent)}
+
+article{max-width:540px;margin:0 auto;padding:7rem 2rem 5rem}
+h1{font-family:var(--head);font-size:1.6rem;font-weight:600;letter-spacing:-0.03em;margin-bottom:0.4rem}
+.updated{font-size:0.8rem;color:var(--dim);margin-bottom:2.5rem}
+h2{font-family:var(--head);font-size:0.95rem;font-weight:600;letter-spacing:-0.02em;margin:2rem 0 0.6rem}
+p{font-size:0.9rem;line-height:1.75;color:var(--dim);margin-bottom:0.8rem}
+p strong{color:var(--fg);font-weight:500}
+
+footer{border-top:1px solid var(--border);padding:2rem 2rem;max-width:540px;margin:0 auto}
+footer a{font-size:0.78rem;color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--fg)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Redact<span>Now</span></a>
+</nav>
+
+<article>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: April 2026</p>
+
+  <p><strong>RedactNow does not collect, store, or transmit any user data.</strong> This is not a simplified summary — it is the complete picture.</p>
+
+  <h2>Data collection</h2>
+  <p>None. The app makes zero network calls. There are no analytics, no crash reporting services, no cloud processing, no user accounts, and no telemetry of any kind.</p>
+
+  <h2>Profile data</h2>
+  <p>The personal information you enter into redaction profiles (names, phone numbers, email addresses, physical addresses, ID numbers) is stored exclusively in the device Keychain, protected by hardware encryption. This data never leaves your device and is not accessible to us or any third party.</p>
+
+  <h2>Document processing</h2>
+  <p>All redaction processing happens entirely on your device using Apple's native frameworks (PDFKit, Vision, CoreGraphics). No document content is ever uploaded, cached remotely, or transmitted off-device. Input files are processed in temporary directories that are cleaned up after each session.</p>
+
+  <h2>Third-party code</h2>
+  <p>RedactNow contains zero third-party libraries, SDKs, or frameworks. The entire app is built with Apple-native frameworks only. There are no advertising networks, analytics tools, or external dependencies of any kind.</p>
+
+  <h2>App Store privacy label</h2>
+  <p>RedactNow's App Store privacy label is <strong>"Data Not Collected."</strong> This reflects the fact that no data of any type is collected from the app.</p>
+
+  <h2>Diagnostics</h2>
+  <p>The app uses Apple's MetricKit framework to log performance and crash diagnostics locally to the device's Caches directory. These logs are never transmitted — they exist solely as a development aid and can be cleared by the system at any time.</p>
+
+  <h2>Children's privacy</h2>
+  <p>RedactNow does not collect data from anyone, including children. There are no accounts, no age gates, and no data collection of any kind.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we ever change how the app handles data, this page will be updated. Given that the app's core design makes data collection architecturally impossible (no networking code exists), meaningful changes are unlikely.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy can be directed to the <a href="https://github.com/lazyisavirtue/RedactNow/issues">GitHub issues page</a>.</p>
+</article>
+
+<footer>
+  <a href="/">&larr; Back to RedactNow</a>
+</footer>
+
+</body>
+</html>
